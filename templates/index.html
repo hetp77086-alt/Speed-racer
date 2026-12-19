@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPEED RACER</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="game-wrap">
+  <h1 class="logo">SPEED <span>RACER</span></h1>
+
+  <section id="welcome-screen" class="screen active">
+    <p class="tag">Dodge the traffic. Chase the high score.</p>
+    <button class="btn primary" id="btn-play">▶ Play</button>
+    <button class="btn" id="btn-board">🏆 Leaderboard</button>
+    <button class="btn ghost mute-btn">🔊 Sound On</button>
+    <p class="hint">Keys: ← → / A D move · Space pause · Enter restart</p>
+  </section>
+
+  <section id="start-screen" class="screen">
+    <h2>Enter your name</h2>
+    <input id="name" maxlength="15" placeholder="Racer" autocomplete="off">
+    <button class="btn primary" id="btn-start">🏁 Start Game</button>
+    <button class="btn ghost" id="btn-start-back">← Back</button>
+  </section>
+
+  <section id="game-screen" class="screen">
+    <div class="hud">
+      <div><small>SCORE</small><b id="score">0</b></div>
+      <div><small>BEST</small><b id="best">0</b></div>
+      <div><small>KM/H</small><b id="speed">0</b></div>
+      <div class="hud-btns">
+        <button class="icon-btn" id="btn-pause" title="Pause (Space)">⏸</button>
+        <button class="icon-btn mute-btn" data-compact="1" title="Mute">🔊</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="canvas" width="400" height="640"></canvas>
+      <div id="pause" class="overlay hidden">
+        <h2>PAUSED</h2>
+        <button class="btn primary" id="btn-resume">▶ Resume</button>
+        <button class="btn" id="btn-restart-p">↻ Restart</button>
+        <button class="btn ghost" id="btn-menu-p">Main Menu</button>
+      </div>
+    </div>
+    <div class="touch">
+      <button id="tl" aria-label="Move left">◀</button>
+      <button id="tr" aria-label="Move right">▶</button>
+    </div>
+  </section>
+
+  <section id="over-screen" class="screen">
+    <h2 class="crash">CRASHED!</h2>
+    <p class="tag">Final score</p>
+    <div class="big" id="final-score">0</div>
+    <button class="btn primary" id="btn-again">↻ Play Again</button>
+    <button class="btn" id="btn-over-board">🏆 Leaderboard</button>
+    <button class="btn ghost" id="btn-over-menu">Main Menu</button>
+  </section>
+
+  <section id="board-screen" class="screen">
+    <h2>Top 10</h2>
+    <table>
+      <thead><tr><th>#</th><th>Player</th><th>Score</th><th>Date</th></tr></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <button class="btn ghost" id="btn-board-back">← Back</button>
+  </section>
+</div>
+<script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
